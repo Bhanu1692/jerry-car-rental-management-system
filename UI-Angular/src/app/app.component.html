@@ -1,0 +1,13 @@
+    <nav class="nav">
+      <a routerLink="/">Home</a>
+      <a routerLink="/customer" *ngIf="auth.isAuthenticated()&&auth.getRole() !== 'Admin'">Customer</a>
+      <a routerLink="/admin" *ngIf="auth.getRole() === 'Admin'">Admin</a>
+      <a routerLink="/history" *ngIf="auth.isAuthenticated()&&auth.getRole() !== 'Admin'">My Bookings</a>
+      <span class="spacer"></span>
+      <span *ngIf="auth.isAuthenticated()">Hi, {{auth.getName()}}</span>
+      <button *ngIf="auth.isAuthenticated()" (click)="logout()">Logout</button>
+      <a *ngIf="!auth.isAuthenticated()" routerLink="/login">Login</a>
+    </nav>
+    <main class="container">
+      <router-outlet></router-outlet>
+    </main>

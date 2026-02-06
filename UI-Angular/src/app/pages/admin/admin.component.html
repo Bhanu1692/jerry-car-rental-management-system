@@ -1,0 +1,97 @@
+<h2>Admin Portal</h2>
+
+<!-- Add Car -->
+<mat-card class="section-card">
+  <mat-card-title>Add Car</mat-card-title>
+  <mat-card-content>
+    <form>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Model</mat-label>
+        <input matInput [(ngModel)]="model" name="model" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Brand</mat-label>
+        <input matInput [(ngModel)]="brand" name="brand" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Price/Day</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="pricePerDay"
+          name="pricePerDay"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>City</mat-label>
+        <mat-select [(ngModel)]="cityId" name="cityId">
+          <mat-option *ngFor="let c of cities" [value]="c.id">
+            {{ c.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" (click)="addCar()">
+        Add Car
+      </button>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+<!-- Bookings -->
+<mat-card class="section-card">
+  <mat-card-title>Bookings</mat-card-title>
+  <mat-card-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Filter City</mat-label>
+      <mat-select
+        [(ngModel)]="filterCityId"
+        name="filterCityId"
+        (selectionChange)="loadBookings()"
+      >
+        <mat-option [value]="undefined">All</mat-option>
+        <mat-option *ngFor="let c of cities" [value]="c.id">
+          {{ c.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-table [dataSource]="bookings" class="mat-elevation-z8">
+      <!-- Car -->
+      <ng-container matColumnDef="carModel">
+        <mat-header-cell *matHeaderCellDef>Car</mat-header-cell>
+        <mat-cell *matCellDef="let b"> {{ b.carModel }} </mat-cell>
+      </ng-container>
+
+      <!-- Dates -->
+      <ng-container matColumnDef="dates">
+        <mat-header-cell *matHeaderCellDef>Dates</mat-header-cell>
+        <mat-cell *matCellDef="let b">
+          {{ b.startDate | date }} → {{ b.endDate | date }}
+        </mat-cell>
+      </ng-container>
+
+      <!-- Price -->
+      <ng-container matColumnDef="price">
+        <mat-header-cell *matHeaderCellDef>Price</mat-header-cell>
+        <mat-cell *matCellDef="let b"> ₹{{ b.totalPrice }} </mat-cell>
+      </ng-container>
+
+      <!-- Customer -->
+      <ng-container matColumnDef="customer">
+        <mat-header-cell *matHeaderCellDef>Customer</mat-header-cell>
+        <mat-cell *matCellDef="let b"> {{ b.customerName }} </mat-cell>
+      </ng-container>
+
+      <mat-header-row
+        *matHeaderRowDef="displayedColumns"
+      ></mat-header-row>
+      <mat-row
+        *matRowDef="let row; columns: displayedColumns"
+      ></mat-row>
+    </mat-table>
+  </mat-card-content>
+</mat-card>
