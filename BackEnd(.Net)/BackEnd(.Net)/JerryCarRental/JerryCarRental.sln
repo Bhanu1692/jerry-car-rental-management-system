@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36310.24 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JerryCarRental.Api", "JerryCarRental.Api\JerryCarRental.Api.csproj", "{F2CA59E3-137A-4347-8FEE-0A21F0C1D771}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JerryCarRental.Api.Data", "JerryCarRental.Api.Data\JerryCarRental.Api.Data.csproj", "{29C328AB-1F1E-4C40-A159-F98BAD3889E9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F2CA59E3-137A-4347-8FEE-0A21F0C1D771}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2CA59E3-137A-4347-8FEE-0A21F0C1D771}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2CA59E3-137A-4347-8FEE-0A21F0C1D771}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2CA59E3-137A-4347-8FEE-0A21F0C1D771}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29C328AB-1F1E-4C40-A159-F98BAD3889E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29C328AB-1F1E-4C40-A159-F98BAD3889E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29C328AB-1F1E-4C40-A159-F98BAD3889E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29C328AB-1F1E-4C40-A159-F98BAD3889E9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1C33EE9B-C51C-4580-99F2-B62D3519CBFD}
+	EndGlobalSection
+EndGlobal

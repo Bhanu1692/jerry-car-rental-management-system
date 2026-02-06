@@ -1,0 +1,150 @@
+USE [JerryCarRentalDb]
+GO
+/****** Object:  Table [dbo].[__EFMigrationsHistory]    Script Date: 24-09-2025 06:00:29 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[__EFMigrationsHistory](
+	[MigrationId] [nvarchar](150) NOT NULL,
+	[ProductVersion] [nvarchar](32) NOT NULL,
+ CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY CLUSTERED 
+(
+	[MigrationId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Bookings]    Script Date: 24-09-2025 06:00:30 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Bookings](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[CarId] [int] NOT NULL,
+	[CustomerId] [int] NOT NULL,
+	[StartDate] [datetime2](7) NOT NULL,
+	[EndDate] [datetime2](7) NOT NULL,
+	[TotalPrice] [decimal](18, 2) NOT NULL,
+	[CityId] [int] NOT NULL,
+ CONSTRAINT [PK_Bookings] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Cars]    Script Date: 24-09-2025 06:00:30 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Cars](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Model] [nvarchar](max) NOT NULL,
+	[Brand] [nvarchar](max) NOT NULL,
+	[PricePerDay] [decimal](18, 2) NOT NULL,
+	[Status] [nvarchar](max) NOT NULL,
+	[CityId] [int] NOT NULL,
+ CONSTRAINT [PK_Cars] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Cities]    Script Date: 24-09-2025 06:00:30 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Cities](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](max) NOT NULL,
+ CONSTRAINT [PK_Cities] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 24-09-2025 06:00:30 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](max) NOT NULL,
+	[Email] [nvarchar](450) NOT NULL,
+	[PasswordHash] [nvarchar](max) NOT NULL,
+	[Role] [nvarchar](max) NOT NULL,
+	[CityId] [int] NULL,
+ CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20250923130606_InitialCreate', N'9.0.9')
+GO
+SET IDENTITY_INSERT [dbo].[Bookings] ON 
+GO
+INSERT [dbo].[Bookings] ([Id], [CarId], [CustomerId], [StartDate], [EndDate], [TotalPrice], [CityId]) VALUES (1, 6, 2, CAST(N'2025-09-22T18:30:00.0000000' AS DateTime2), CAST(N'2025-09-24T18:30:00.0000000' AS DateTime2), CAST(6000.00 AS Decimal(18, 2)), 3)
+GO
+SET IDENTITY_INSERT [dbo].[Bookings] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Cars] ON 
+GO
+INSERT [dbo].[Cars] ([Id], [Model], [Brand], [PricePerDay], [Status], [CityId]) VALUES (1, N'Corolla', N'Toyota', CAST(2000.00 AS Decimal(18, 2)), N'available', 1)
+GO
+INSERT [dbo].[Cars] ([Id], [Model], [Brand], [PricePerDay], [Status], [CityId]) VALUES (2, N'i20', N'Hyundai', CAST(1800.00 AS Decimal(18, 2)), N'available', 1)
+GO
+INSERT [dbo].[Cars] ([Id], [Model], [Brand], [PricePerDay], [Status], [CityId]) VALUES (3, N'Rapid', N'Skoda', CAST(2500.00 AS Decimal(18, 2)), N'available', 2)
+GO
+INSERT [dbo].[Cars] ([Id], [Model], [Brand], [PricePerDay], [Status], [CityId]) VALUES (4, N'LXI', N'MarutiSuzuki', CAST(1500.00 AS Decimal(18, 2)), N'available', 1)
+GO
+INSERT [dbo].[Cars] ([Id], [Model], [Brand], [PricePerDay], [Status], [CityId]) VALUES (5, N'ZXI', N'MarutiSuzuki', CAST(1500.00 AS Decimal(18, 2)), N'available', 2)
+GO
+INSERT [dbo].[Cars] ([Id], [Model], [Brand], [PricePerDay], [Status], [CityId]) VALUES (6, N'Creta', N'Hyundai', CAST(3000.00 AS Decimal(18, 2)), N'available', 3)
+GO
+SET IDENTITY_INSERT [dbo].[Cars] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Cities] ON 
+GO
+INSERT [dbo].[Cities] ([Id], [Name]) VALUES (1, N'Mumbai')
+GO
+INSERT [dbo].[Cities] ([Id], [Name]) VALUES (2, N'Delhi')
+GO
+INSERT [dbo].[Cities] ([Id], [Name]) VALUES (3, N'Hyderabad')
+GO
+SET IDENTITY_INSERT [dbo].[Cities] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Users] ON 
+GO
+INSERT [dbo].[Users] ([Id], [Name], [Email], [PasswordHash], [Role], [CityId]) VALUES (1, N'Admin', N'admin@jerry.com', N'$2a$11$3HW4hkdKEovdq..Rwtncse9jmkqslkTqB2bN0jhOGHXbYdM21nu3.', N'Admin', NULL)
+GO
+INSERT [dbo].[Users] ([Id], [Name], [Email], [PasswordHash], [Role], [CityId]) VALUES (2, N'Alice', N'alice@jerry.com', N'$2a$11$aiy7yEppQIEeTXSPzHUeo.2QUGQzK8gNmwXA8sns30rE8ahuvGDhC', N'Customer', 1)
+GO
+SET IDENTITY_INSERT [dbo].[Users] OFF
+GO
+ALTER TABLE [dbo].[Bookings]  WITH CHECK ADD  CONSTRAINT [FK_Bookings_Cars_CarId] FOREIGN KEY([CarId])
+REFERENCES [dbo].[Cars] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Bookings] CHECK CONSTRAINT [FK_Bookings_Cars_CarId]
+GO
+ALTER TABLE [dbo].[Bookings]  WITH CHECK ADD  CONSTRAINT [FK_Bookings_Users_CustomerId] FOREIGN KEY([CustomerId])
+REFERENCES [dbo].[Users] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Bookings] CHECK CONSTRAINT [FK_Bookings_Users_CustomerId]
+GO
+ALTER TABLE [dbo].[Cars]  WITH CHECK ADD  CONSTRAINT [FK_Cars_Cities_CityId] FOREIGN KEY([CityId])
+REFERENCES [dbo].[Cities] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Cars] CHECK CONSTRAINT [FK_Cars_Cities_CityId]
+GO
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD  CONSTRAINT [FK_Users_Cities_CityId] FOREIGN KEY([CityId])
+REFERENCES [dbo].[Cities] ([Id])
+GO
+ALTER TABLE [dbo].[Users] CHECK CONSTRAINT [FK_Users_Cities_CityId]
+GO

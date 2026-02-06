@@ -1,0 +1,14 @@
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\bin\Debug\net8.0\JerryCarRental.Api.Data.deps.json
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\bin\Debug\net8.0\JerryCarRental.Api.Data.dll
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\bin\Debug\net8.0\JerryCarRental.Api.Data.pdb
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\obj\Debug\net8.0\JerryCarRental.Api.Data.csproj.AssemblyReference.cache
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\obj\Debug\net8.0\JerryCarRental.Api.Data.GeneratedMSBuildEditorConfig.editorconfig
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\obj\Debug\net8.0\JerryCarRental.Api.Data.AssemblyInfoInputs.cache
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\obj\Debug\net8.0\JerryCarRental.Api.Data.AssemblyInfo.cs
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\obj\Debug\net8.0\JerryCarRental.Api.Data.csproj.CoreCompileInputs.cache
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\obj\Debug\net8.0\JerryCarRental.Api.Data.dll
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\obj\Debug\net8.0\refint\JerryCarRental.Api.Data.dll
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\obj\Debug\net8.0\JerryCarRental.Api.Data.pdb
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\obj\Debug\net8.0\ref\JerryCarRental.Api.Data.dll
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\bin\Debug\net8.0\JerryCarRental.Api.Data.runtimeconfig.json
+D:\Work\Jerry-Car-Rental-BackEnd\JerryCarRental\JerryCarRental.Api.Data\obj\Debug\net8.0\JerryCarRental.Api.Data.genruntimeconfig.cache
