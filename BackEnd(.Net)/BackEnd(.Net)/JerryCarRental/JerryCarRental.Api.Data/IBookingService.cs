@@ -25,11 +25,26 @@ namespace JerryCarRental.Api.Data
         {
             if (dto.EndDate <= dto.StartDate) throw new Exception("End date must be after start date.");
 
-            var car = await _db.Cars.Include(c => c.City).FirstOrDefaultAsync(c => c.Id == dto.CarId && c.Status == "available");
-            if (car == null) throw new Exception("Car not available.");
+            if (dto.StartDate.Date < DateTime.Today)
+                throw new Exception("Booking cannot start in the past.");
+
+            var car = await _db.Cars.FirstOrDefaultAsync(c => c.Id == dto.CarId);
+
+            if (car == null)
+                throw new Exception("Car not found.");
+
+            if (car.Status != "available")
+                throw new Exception("Car is currently unavailable.");
+
+            var isAlreadyBooked = await _db.Bookings.AnyAsync(b =>
+    b.CarId == dto.CarId &&
+    dto.StartDate < b.EndDate &&
+    dto.EndDate > b.StartDate);
+
+            if (isAlreadyBooked)
+                throw new Exception("Car is already booked for the selected dates.");
 
             var days = (dto.EndDate.Date - dto.StartDate.Date).Days;
-            if (days <= 0) days = 1;
 
             var total = car.PricePerDay * days;
 

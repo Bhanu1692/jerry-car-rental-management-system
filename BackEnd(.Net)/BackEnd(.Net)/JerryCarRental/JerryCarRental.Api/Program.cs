@@ -36,7 +36,11 @@ builder.Services.AddSwaggerGen();
 
 // JWT Auth
 var jwtSettings = builder.Configuration.GetSection("Jwt");
-var key = Encoding.UTF8.GetBytes(jwtSettings["Key"]);
+//var key = Encoding.UTF8.GetBytes(jwtSettings["Key"]);
+var keyString = jwtSettings["Key"]
+    ?? throw new Exception("JWT Key not configured.");
+var key = Encoding.UTF8.GetBytes(keyString);
+
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
